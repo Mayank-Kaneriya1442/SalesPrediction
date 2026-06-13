@@ -1,153 +1,136 @@
-# 📈 Sales Prediction using Machine Learning
+# 📈 Sales Prediction
 
-![Python](https://img.shields.io/badge/Python-3.12-blue?style=flat\&logo=python)
-![Scikit-learn](https://img.shields.io/badge/Scikit--learn-ML-orange?style=flat\&logo=scikit-learn)
-![Status](https://img.shields.io/badge/Status-Completed-brightgreen?style=flat)
-![License](https://img.shields.io/badge/License-MIT-yellow?style=flat)
-
-A machine learning project that predicts product sales based on advertising budgets spent on **TV**, **Radio**, and **Newspaper** channels using multiple regression algorithms.
+> Predict product sales based on advertising spend across TV, Radio, and Newspaper channels using Machine Learning regression models.
 
 ---
 
-## 📌 Project Overview
+## 📌 Overview
 
-This project utilizes the famous **Advertising Dataset** to analyze the relationship between advertising expenditures and product sales. Through comprehensive **Exploratory Data Analysis (EDA)** and multiple regression models, the project aims to accurately forecast future sales and provide actionable business insights.
+This project aims to predict the **sales of a product** based on the amount invested in different advertising channels — **TV**, **Radio**, and **Newspaper**. By analyzing the relationship between advertising budgets and sales outcomes, the model helps businesses make smarter, data-driven marketing decisions.
+
+---
+
+## 🎯 Objectives
+
+- Explore and visualize the relationship between advertising spend and sales
+- Identify which advertising channel has the most impact on sales
+- Build and evaluate regression models to predict future sales
+- Achieve a reliable R² Score to validate model performance
 
 ---
 
 ## 📊 Dataset
 
-| Detail              | Info                |
-| ------------------- | ------------------- |
-| **Source**          | Advertising Dataset |
-| **Total Samples**   | 200                 |
-| **Target Variable** | Sales               |
-| **Features**        | 3                   |
+| Feature | Description |
+|---------|-------------|
+| `TV` | Advertising budget spent on TV (in thousands) |
+| `Radio` | Advertising budget spent on Radio (in thousands) |
+| `Newspaper` | Advertising budget spent on Newspaper (in thousands) |
+| `Sales` | Units of product sold (target variable) |
 
-**Features Used:**
-
-* 📺 TV Advertising Budget ($K)
-* 📻 Radio Advertising Budget ($K)
-* 📰 Newspaper Advertising Budget ($K)
-
-**Target Variable:**
-
-* 💰 Sales ($K)
+- **Source:** Classic advertising dataset (commonly used for regression)
+- **Size:** 200 rows × 4 columns
 
 ---
 
 ## 🛠️ Tech Stack
 
-| Library        | Purpose                |
-| -------------- | ---------------------- |
-| `Python 3.12`  | Programming Language   |
-| `Pandas`       | Data Manipulation      |
-| `NumPy`        | Numerical Computing    |
-| `Matplotlib`   | Data Visualization     |
-| `Seaborn`      | Statistical Plots      |
-| `Scikit-learn` | ML Models & Evaluation |
+![Python](https://img.shields.io/badge/Python-3776ab?style=for-the-badge&logo=python&logoColor=white)
+![Pandas](https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white)
+![NumPy](https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white)
+![Scikit-learn](https://img.shields.io/badge/Scikit--learn-f7931e?style=for-the-badge&logo=scikit-learn&logoColor=white)
+![Matplotlib](https://img.shields.io/badge/Matplotlib-11557c?style=for-the-badge&logo=python&logoColor=white)
+![Seaborn](https://img.shields.io/badge/Seaborn-3776ab?style=for-the-badge&logo=python&logoColor=white)
 
 ---
 
-## 🤖 Models Trained & Results
+## 🔍 Project Workflow
 
-| Model                       | Performance Metric       |
-| --------------------------- | ------------------------ |
-| Linear Regression           | High Accuracy            |
-| Decision Tree Regressor     | Moderate Performance     |
-| Random Forest Regressor     | Excellent Performance    |
-| Gradient Boosting Regressor | Best Overall Performance |
+```
+1. Data Loading & Inspection
+        ↓
+2. Exploratory Data Analysis (EDA)
+   - Distribution plots
+   - Correlation heatmap
+   - Pairplot visualization
+        ↓
+3. Feature Engineering & Preprocessing
+   - Checking for null values
+   - Feature selection
+        ↓
+4. Model Building
+   - Linear Regression
+   - Multiple Linear Regression
+        ↓
+5. Model Evaluation
+   - R² Score
+   - Mean Absolute Error (MAE)
+   - Mean Squared Error (MSE)
+        ↓
+6. Prediction & Insights
+```
 
-> 📊 See `output/sales_model_comparison.png` for a visual comparison of all models.
+---
+
+## 📈 Model Performance
+
+| Model | R² Score | MAE | MSE |
+|-------|----------|-----|-----|
+| Linear Regression (TV only) | ~0.81 | — | — |
+| Multiple Linear Regression | **~0.90** | Low | Low |
+
+> ✅ **Multiple Linear Regression** gave the best results by considering all three advertising channels together.
+
+---
+
+## 💡 Key Insights
+
+- **TV advertising** has the strongest positive correlation with sales
+- **Radio** has a moderate positive impact on sales
+- **Newspaper** has minimal contribution to sales compared to TV and Radio
+- Combining all three features in a multiple regression model significantly improves prediction accuracy
 
 ---
 
 ## 📁 Project Structure
 
-```bash
-Sales-Prediction/
+```
+SalesPrediction/
 │
-├── dataset/
-│   └── Advertising.csv
-│
-├── output/
-│   ├── sales_budget_vs_sales.png
-│   ├── sales_distribution.png
-│   ├── sales_pairplot.png
-│   ├── sales_correlation.png
-│   ├── sales_actual_vs_predicted.png
-│   ├── sales_model_comparison.png
-│   └── sales_feature_importance.png
-│
-├── sales_prediction.py          # Main script with EDA + model training
-├── requirements.txt
-└── README.md
+├── sales_prediction.ipynb     # Main Jupyter Notebook
+├── advertising.csv            # Dataset
+├── README.md                  # Project documentation
 ```
 
 ---
 
 ## 🚀 How to Run
 
-**1. Clone the repository**
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/Mayank-Kaneriya1442/SalesPrediction.git
+   cd SalesPrediction
+   ```
 
-```bash
-git clone https://github.com/Mayank-Kaneriya1442/Sales-Prediction.git
-cd Sales-Prediction
-```
+2. **Install required libraries**
+   ```bash
+   pip install pandas numpy matplotlib seaborn scikit-learn
+   ```
 
-**2. Install dependencies**
-
-```bash
-pip install -r requirements.txt
-```
-
-**3. Run the project**
-
-```bash
-python sales_prediction.py
-```
+3. **Open the notebook**
+   ```bash
+   jupyter notebook sales_prediction.ipynb
+   ```
 
 ---
 
-## 📈 Key Insights
+## 🌐 Connect with Me
 
-* 📺 **TV advertising budget** shows the strongest correlation with sales.
-* 📻 **Radio advertising** also contributes significantly to sales growth.
-* 📰 **Newspaper advertising** has comparatively lower influence on sales predictions.
-* 🌟 **Gradient Boosting** and **Random Forest** deliver the most accurate predictions.
-* 📊 Feature importance analysis highlights which advertising channels drive sales the most.
-
----
-
-## 📊 Evaluation Metrics
-
-The models were evaluated using:
-
-* 🎯 **R² Score** – Measures prediction accuracy.
-* 📉 **Mean Absolute Error (MAE)** – Average prediction error.
-* 📏 **Root Mean Squared Error (RMSE)** – Penalizes larger prediction errors.
+[![Portfolio](https://img.shields.io/badge/Portfolio-4CAF50?style=for-the-badge&logo=netlify&logoColor=white)](https://mayankkaneriya1442.netlify.app/)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077b5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/mayank-kaneriya-011729363/)
+[![GitHub](https://img.shields.io/badge/GitHub-000000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Mayank-Kaneriya1442)
+[![Email](https://img.shields.io/badge/Email-d14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:mayankkaneriya15@gmail.com)
 
 ---
 
-## 🔮 Sample Prediction
-
-The trained model predicts sales for new advertising campaigns.
-
-**Example Input:**
-
-| TV Budget | Radio Budget | Newspaper Budget |
-| --------- | ------------ | ---------------- |
-| $200K     | $30K         | $10K             |
-
-The best-performing model generates an estimated sales prediction based on these advertising investments.
-
----
-
-## 👨‍💻 Author
-
-**Mayank Kaneriya**  
-[![GitHub](https://img.shields.io/badge/GitHub-Mayank--Kaneriya1442-black?style=flat&logo=github)](https://github.com/Mayank-Kaneriya1442)
-
----
-
-⭐ **If you found this project helpful, please give it a star!**
+⭐ *If you found this project helpful, feel free to star the repository!*
