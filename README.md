@@ -145,8 +145,8 @@ The best-performing model generates an estimated sales prediction based on these
 
 ## 👨‍💻 Author
 
-**Mayank Kaneriya**
-[![GitHub](https://img.shields.io/badge/GitHub-Mayank--Kaneriya1442-black?style=flat\&logo=github)](https://github.com/Mayank-Kaneriya1442)
+**Mayank Kaneriya**  
+[![GitHub](https://img.shields.io/badge/GitHub-Mayank--Kaneriya1442-black?style=flat&logo=github)](https://github.com/Mayank-Kaneriya1442)
 
 ---
 
